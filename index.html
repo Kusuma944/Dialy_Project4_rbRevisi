@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlumniFinder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        <span class="logo-name">Alumni<em>Finder</em></span>
+      </div>
+      <div class="header-pills">
+        <span class="pill pill-green"><span class="pip"></span>PDDikti</span>
+        <span class="pill pill-blue"><span class="pip"></span>AI Search</span>
+        <span class="pill pill-purple"><span class="pip"></span>Web Intel</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="search-card">
+      <h1 class="search-title">Temukan Alumni</h1>
+      <p class="search-sub">
+        Cari berdasarkan nama, NIM, kampus, atau fakultas —
+        AI akan menelusuri PDDikti, LinkedIn, Instagram, dan seluruh internet.
+      </p>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text" id="mainQuery" class="search-input"
+          placeholder="Nama, NIM, kampus, fakultas..."
+          autocomplete="off"
+        />
+        <button class="btn-go" onclick="doSearch()">Cari</button>
+      </div>
+
+      <div class="search-filters">
+        <input type="text" id="filterKampus"   class="filter-input" placeholder="Kampus / Universitas" />
+        <input type="text" id="filterFakultas" class="filter-input" placeholder="Fakultas / Jurusan" />
+        <input type="text" id="filterTahun"    class="filter-input" placeholder="Tahun Lulus" />
+      </div>
+
+      <div class="source-row">
+        <span class="src-label">Sumber aktif:</span>
+        <span class="src-chip active" data-src="pddikti"   onclick="toggleSrc(this)">🎓 PDDikti</span>
+        <span class="src-chip active" data-src="tavily"    onclick="toggleSrc(this)">🌐 Web AI</span>
+        <span class="src-chip active" data-src="linkedin"  onclick="toggleSrc(this)">💼 LinkedIn</span>
+        <span class="src-chip active" data-src="instagram" onclick="toggleSrc(this)">📸 Instagram</span>
+      </div>
+    </section>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-wrap" id="progressWrap" style="display:none">
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-steps" id="progressSteps">Memulai pencarian...</div>
+    </div>
+
+    <!-- AI SUMMARY -->
+    <div class="ai-answer" id="aiAnswer" style="display:none">
+      <div class="ai-answer-head">
+        <span class="ai-badge">🤖 AI</span>
+        <span class="ai-answer-label">Ringkasan Cerdas</span>
+      </div>
+      <div class="ai-answer-body" id="aiAnswerText"></div>
+    </div>
+
+    <!-- RESULTS META -->
+    <div id="resultsMeta" class="results-meta" style="display:none">
+      <span id="resultsCount" class="results-count-text"></span>
+      <select class="sort-sel" onchange="sortResults(this.value)">
+        <option value="rel">Relevansi</option>
+        <option value="name">Nama A–Z</option>
+        <option value="year">Tahun Terbaru</option>
+      </select>
+    </div>
+
+    <!-- CARDS -->
+    <div id="resultsList" class="results-list"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-glyph">◎</div>
+      <div class="empty-msg">Masukkan nama, NIM, atau kampus untuk mulai mencari</div>
+    </div>
+
+  </main>
+
+  <!-- MODAL DETAIL -->
+  <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
